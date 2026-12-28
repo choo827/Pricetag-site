@@ -195,7 +195,9 @@
       "하트로 저장하는 팝업 저장 탭",
       "저장한 가격의 합계와 면세 한도 확인"
     ],
+    "proCondition": "관부가세 예상액과 면세 한도는 ‘내 통화’를 원화(KRW)로 설정했을 때만 표시돼요.",
     "proCta": "Pro 구입하기",
+    "proPending": "1.5 버전 출시 예정",
     "footTitle": "pricetag 소식을 메일로 받아보세요",
     "email": "이메일 주소",
     "notify": "알림 받기",
@@ -402,7 +404,9 @@
       "A Saved tab in the popup for prices you heart",
       "A total for saved prices and the duty-free limit"
     ],
+    "proCondition": "Import tax estimates and the duty-free limit appear only when “Your currency” is set to Korean won (KRW).",
     "proCta": "Buy Pro",
+    "proPending": "Coming in version 1.5",
     "footTitle": "Get pricetag news by email",
     "email": "Email address",
     "notify": "Notify me",

@@ -7,6 +7,8 @@ COPY = json.load(open(os.path.join(HERE, 'src', 'content.json'), encoding='utf-8
 OUT = HERE
 BASE_URL = 'https://choo827.github.io/Pricetag-site/'  # GitHub Pages paths are case-sensitive
 STORE_URL = 'https://chromewebstore.google.com/detail/jcchpbkchdipihciiidmgcjedffbhbfb'
+# True until the Web Store serves 1.5, the first version with Pro: shows a "coming" label beside Buy Pro.
+PRO_PENDING = True
 PRO_CHECKOUT_URL = 'https://buy.polar.sh/polar_cl_jsB6UCEhdgsAQFdI3FrQB6f46Ya69ORw26EVZ3aIlEL'
 
 IMG = {
@@ -120,6 +122,8 @@ def page(lang):
     ko_href = './' if lang == 'ko' else '../'
     en_href = 'en/' if lang == 'ko' else './'
     first = c['heroItems'][0]
+    pending = f'<span class="plan-soon" id="pro-soon">{e(c["proPending"])}</span>' if PRO_PENDING else ''
+    pending_ref = ' aria-describedby="pro-soon"' if PRO_PENDING else ''
 
     hero_imgs = '\n'.join(
         f'            <img src="{a}img/{IMG[it["name"]]}" alt="{e(it["name"])}"{ON if i == 0 else ""}{LAZY if i else ""} width="960" height="500">'
@@ -265,7 +269,8 @@ def page(lang):
         <div class="plan plan-pro">
           <div class="stack" style="gap:6px"><span class="plan-name">Pro</span><span class="plan-price">{e(c["proPrice"])}</span></div>
           <ul>{pro_items}</ul>
-          <a class="btn btn-white" href="{PRO_CHECKOUT_URL}">{e(c["proCta"])}</a>
+          <p class="plan-cond">{e(c["proCondition"])}</p>
+          <div class="plan-buy"><a class="btn btn-white" href="{PRO_CHECKOUT_URL}"{pending_ref}>{e(c["proCta"])}</a>{pending}</div>
         </div>
       </div>
       <p class="note">{e(c["rateNote"])}</p>
