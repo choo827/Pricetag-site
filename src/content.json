@@ -29,17 +29,17 @@
     "slideLabel": "번째 상품 보기",
     "demoAria": "가격을 눌러 변환 결과 보기",
     "tryIt": "가격을 눌러 보세요",
-    "proShowTitleA": "확인한 가격도, 사고 싶은 물건도",
-    "proShowTitleB": "한곳에 모아 두세요",
-    "proShowSub": "확인했던 가격은 대화처럼 차곡차곡 쌓이고, 마음에 든 제품은 내 통화로 바뀐 가격과 함께 저장돼요. 지금 준비 중인 기능이에요.",
+    "proShowTitleA": "가격 그대로가 아니라",
+    "proShowTitleB": "실제로 낼 돈까지",
+    "proShowSub": "Pro는 카드 해외결제 수수료, 배송비, 관부가세를 더한 예상 결제 금액을 가격 하나로 보여 줘요. 마음에 드는 가격은 하트를 눌러 팝업의 저장 탭에 모으고, 합계와 면세 한도까지 남은 금액을 볼 수 있어요.",
     "proFeatures": [
       {
-        "title": "가격 히스토리",
-        "text": "어떤 가격을 얼마로 확인했는지, 지난 기록을 한눈에 다시 볼 수 있어요."
+        "title": "예상 결제 금액",
+        "text": "드래그 한 번에 카드 수수료와 관부가세까지 더한 금액을 보여 줘요. 그날 기준환율로 계산한 예상액이고, 실제 금액은 카드사와 세관이 정해요. 설정에서 환율만 바꾼 가격으로 돌릴 수도 있어요."
       },
       {
-        "title": "위시리스트",
-        "text": "마음에 드는 제품 링크를 저장해 두고, 내 통화로 바뀐 가격과 함께 모아 보세요. 다시 찾아 헤맬 필요가 없어요."
+        "title": "하트로 저장",
+        "text": "페이지 말풍선의 하트를 누르면 팝업의 저장 탭에 모여요. 합계와 면세 한도(150달러, 미국발 특송 200달러)까지 남은 금액을 알려 줘요."
       }
     ],
     "history": [
@@ -52,8 +52,8 @@
         "to": "₩ 680,790"
       }
     ],
-    "histTitle": "히스토리",
-    "wishTitle": "위시리스트",
+    "histTitle": "계산",
+    "wishTitle": "저장",
     "wish": [
       {
         "name": "레트로 러닝화",
@@ -102,7 +102,7 @@
       }
     ],
     "priceTitle": "기본 변환은 계속 무료예요",
-    "priceSub": "자주 비교하고, 사고 싶은 물건을 모아 두는 분들을 위해 Pro를 준비하고 있어요.",
+    "priceSub": "해외직구를 자주 하는 분들을 위해, 실제로 낼 돈까지 보여 주는 Pro가 있어요.",
     "freeName": "무료",
     "freePrice": "₩0",
     "freeItems": [
@@ -172,28 +172,37 @@
       },
       {
         "q": "정말 무료인가요?",
-        "a": "네. 가격 변환과 팝업 계산기는 앞으로도 무료예요. 가격 히스토리와 위시리스트 같은 추가 기능은 Pro로 준비하고 있어요."
+        "a": "네. 가격 변환, 복사, 팝업 계산기와 계산 기록은 앞으로도 무료예요. 카드 수수료와 관부가세까지 더한 예상 결제 금액과 하트로 저장하는 기능은 Pro($9.99, 1회 결제)로 쓸 수 있어요."
+      },
+      {
+        "q": "Pro의 예상 결제 금액은 정확한가요?",
+        "a": "그날 기준환율과 설정한 카드 수수료율·배송비·관세율로 계산한 예상액이에요. 실제 금액은 카드사 환율과 세관 결정에 따라 달라질 수 있어요. 관세율은 품목마다 달라서 설정에서 바꿀 수 있어요."
+      },
+      {
+        "q": "Pro를 환불받을 수 있나요?",
+        "a": "네. 구입 후 14일 안에 choo82742@gmail.com으로 구입할 때 쓴 이메일 주소를 적어 메일을 보내 주시면 환불해 드려요."
       },
       {
         "q": "문의나 오류 제보는 어디로 하나요?",
         "a": "choo82742@gmail.com으로 메일을 보내 주세요. 오류라면 가격이 적힌 페이지 주소와 선택한 가격을 함께 알려 주시면 빨리 확인할 수 있어요."
       }
     ],
-    "proPrice": "출시 예정",
+    "proPrice": "$9.99 · 1회 결제",
     "perMonth": "",
     "proItems": [
       "무료의 모든 기능",
-      "내가 확인한 가격 히스토리",
-      "제품 링크·위시리스트 저장"
+      "카드 수수료·관부가세를 더한 예상 결제 금액",
+      "하트로 저장하는 팝업 저장 탭",
+      "저장한 가격의 합계와 면세 한도 확인"
     ],
-    "proCta": "출시 알림 받기",
-    "footTitle": "Pro 출시 소식을 먼저 받아보세요",
+    "proCta": "Pro 구입하기",
+    "footTitle": "pricetag 소식을 메일로 받아보세요",
     "email": "이메일 주소",
     "notify": "알림 받기",
-    "consentA": "알림 받기를 누르면 Pro 출시 소식 안내를 위해 이메일 주소를 수집·이용하고, 발송 서비스(Mailchimp, 미국)로 이전하는 데 동의하게 됩니다. 자세한 내용은 ",
+    "consentA": "알림 받기를 누르면 pricetag 소식 안내를 위해 이메일 주소를 수집·이용하고, 발송 서비스(Mailchimp, 미국)로 이전하는 데 동의하게 됩니다. 자세한 내용은 ",
     "consentB": "을 확인해 주세요.",
     "doneTitle": "등록이 끝났어요",
-    "doneText": "Pro가 출시되면 이 이메일로 가장 먼저 알려 드릴게요. 그동안 무료 기능을 마음껏 써 보세요.",
+    "doneText": "새 기능과 소식이 나오면 이 이메일로 알려 드릴게요.",
     "doneHome": "pricetag 홈으로",
     "doneTip": "소식 메일이 스팸함으로 가지 않게, 받은 확인 메일의 보낸 사람을 연락처에 추가해 두시면 좋아요."
   },
@@ -227,17 +236,17 @@
     "slideLabel": "Show product ",
     "demoAria": "Tap the price to see it converted",
     "tryIt": "Tap the price to try it",
-    "proShowTitleA": "Every price you checked,",
-    "proShowTitleB": "every product you want.",
-    "proShowSub": "Prices you check stack up like a conversation, and products you like are saved with their price in your currency. Coming soon.",
+    "proShowTitleA": "Not just the price.",
+    "proShowTitleB": "What you’ll actually pay.",
+    "proShowSub": "Pro shows one price: what you'll likely pay, with your card's foreign transaction fees, shipping and Korean import tax included. Heart the prices you like to keep them in the popup's Saved tab, with their total and how close you are to the duty-free limit.",
     "proFeatures": [
       {
-        "title": "Price history",
-        "text": "See every price you checked and what it came to, all in one place."
+        "title": "Likely total",
+        "text": "One drag shows the price with card fees and import tax added. It's an estimate at the day's reference rate; your card company and customs decide the final amount. You can switch back to the plain conversion in settings."
       },
       {
-        "title": "Wishlist",
-        "text": "Save product links you like and keep them with their price in your currency. No more hunting for that tab again."
+        "title": "Saved with a heart",
+        "text": "Tap the heart on a page's price bubble to keep it in the popup's Saved tab. Saved prices add up and show what's left before the duty-free limit (USD 150, or USD 200 for express parcels from the US)."
       }
     ],
     "history": [
@@ -250,8 +259,8 @@
         "to": "€ 395.59"
       }
     ],
-    "histTitle": "History",
-    "wishTitle": "Wishlist",
+    "histTitle": "Convert",
+    "wishTitle": "Saved",
     "wish": [
       {
         "name": "Retro running shoes",
@@ -300,7 +309,7 @@
       }
     ],
     "priceTitle": "Basic conversion stays free",
-    "priceSub": "We’re building Pro for people who compare often and keep a list of what they want.",
+    "priceSub": "For people who shop abroad often, Pro shows what you’ll actually pay.",
     "freeName": "Free",
     "freePrice": "$0",
     "freeItems": [
@@ -370,28 +379,37 @@
       },
       {
         "q": "Is it really free?",
-        "a": "Yes. Price conversion and the popup calculator stay free. Extras like price history and a wishlist are coming as Pro."
+        "a": "Yes. Price conversion, copying, the popup calculator and its history stay free. The likely total with card fees and import tax, and saving prices with a heart, come with Pro ($9.99, one-time)."
+      },
+      {
+        "q": "How accurate is the Pro likely total?",
+        "a": "It’s an estimate using the day’s reference rate and the card fee, shipping and duty rate you set. The final amount depends on your card company’s rate and customs. Duty rates differ by item, so you can change yours in settings."
+      },
+      {
+        "q": "Can I get a refund for Pro?",
+        "a": "Yes. Within 14 days of purchase, email choo82742@gmail.com with the email address you used to buy, and we'll refund you."
       },
       {
         "q": "How do I get help or report a problem?",
         "a": "Email choo82742@gmail.com. For a problem, include the page address and the price you selected so we can check it quickly."
       }
     ],
-    "proPrice": "Coming soon",
+    "proPrice": "$9.99 · one-time",
     "perMonth": "",
     "proItems": [
       "Everything in Free",
-      "History of prices you’ve checked",
-      "Save product links to a wishlist"
+      "Likely total with card fees and import tax",
+      "A Saved tab in the popup for prices you heart",
+      "A total for saved prices and the duty-free limit"
     ],
-    "proCta": "Get notified at launch",
-    "footTitle": "Be first to hear when Pro launches",
+    "proCta": "Buy Pro",
+    "footTitle": "Get pricetag news by email",
     "email": "Email address",
     "notify": "Notify me",
-    "consentA": "By tapping Notify me, you agree that we collect your email to tell you about the Pro launch and store it with our email provider (Mailchimp, US). See our ",
+    "consentA": "By tapping Notify me, you agree that we collect your email to send you pricetag news and store it with our email provider (Mailchimp, US). See our ",
     "consentB": ".",
     "doneTitle": "You’re on the list",
-    "doneText": "We’ll email you first when Pro launches. In the meantime, enjoy everything in the free version.",
+    "doneText": "We’ll email you when there’s something new.",
     "doneHome": "Back to pricetag",
     "doneTip": "To keep our emails out of spam, add the sender of the confirmation email to your contacts."
   }

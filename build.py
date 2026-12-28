@@ -7,6 +7,7 @@ COPY = json.load(open(os.path.join(HERE, 'src', 'content.json'), encoding='utf-8
 OUT = HERE
 BASE_URL = 'https://choo827.github.io/Pricetag-site/'  # GitHub Pages paths are case-sensitive
 STORE_URL = 'https://chromewebstore.google.com/detail/jcchpbkchdipihciiidmgcjedffbhbfb'
+PRO_CHECKOUT_URL = 'https://buy.polar.sh/polar_cl_jsB6UCEhdgsAQFdI3FrQB6f46Ya69ORw26EVZ3aIlEL'
 
 IMG = {
     '레트로 러닝화': 'shoe.webp', 'Retro running shoes': 'shoe.webp',
@@ -264,7 +265,7 @@ def page(lang):
         <div class="plan plan-pro">
           <div class="stack" style="gap:6px"><span class="plan-name">Pro</span><span class="plan-price">{e(c["proPrice"])}</span></div>
           <ul>{pro_items}</ul>
-          <a class="btn btn-white" href="#waitlist">{e(c["proCta"])}</a>
+          <a class="btn btn-white" href="{PRO_CHECKOUT_URL}">{e(c["proCta"])}</a>
         </div>
       </div>
       <p class="note">{e(c["rateNote"])}</p>
