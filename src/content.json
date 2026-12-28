@@ -179,6 +179,10 @@
         "a": "그날 기준환율과 설정한 카드 수수료율·배송비·관세율로 계산한 예상액이에요. 실제 금액은 카드사 환율과 세관 결정에 따라 달라질 수 있어요. 관세율은 품목마다 달라서 설정에서 바꿀 수 있어요."
       },
       {
+        "q": "Pro를 환불받을 수 있나요?",
+        "a": "네. 구입 후 14일 안에 choo82742@gmail.com으로 구입할 때 쓴 이메일 주소를 적어 메일을 보내 주시면 환불해 드려요."
+      },
+      {
         "q": "문의나 오류 제보는 어디로 하나요?",
         "a": "choo82742@gmail.com으로 메일을 보내 주세요. 오류라면 가격이 적힌 페이지 주소와 선택한 가격을 함께 알려 주시면 빨리 확인할 수 있어요."
       }
@@ -380,6 +384,10 @@
       {
         "q": "How accurate is the Pro likely total?",
         "a": "It’s an estimate using the day’s reference rate and the card fee, shipping and duty rate you set. The final amount depends on your card company’s rate and customs. Duty rates differ by item, so you can change yours in settings."
+      },
+      {
+        "q": "Can I get a refund for Pro?",
+        "a": "Yes. Within 14 days of purchase, email choo82742@gmail.com with the email address you used to buy, and we'll refund you."
       },
       {
         "q": "How do I get help or report a problem?",
