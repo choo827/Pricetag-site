@@ -31,15 +31,15 @@
     "tryIt": "가격을 눌러 보세요",
     "proShowTitleA": "가격 그대로가 아니라",
     "proShowTitleB": "실제로 낼 돈까지",
-    "proShowSub": "Pro는 카드 해외결제 수수료, 배송비, 관부가세를 더한 예상 결제 금액을 가격 아래에 하나 더 보여 줘요. 담아 둔 물건은 합계와 면세 한도까지 남은 금액으로 정리돼요.",
+    "proShowSub": "Pro는 카드 해외결제 수수료, 배송비, 관부가세를 더한 예상 결제 금액을 가격 하나로 보여 줘요. 확인한 가격은 기록으로 쌓이고, 하트를 누른 가격은 합계와 면세 한도까지 남은 금액과 함께 모아 볼 수 있어요.",
     "proFeatures": [
       {
         "title": "예상 결제 금액",
-        "text": "드래그 한 번에 카드 수수료와 관부가세까지 더한 금액을 보여 줘요. 그날 기준환율로 계산한 예상액이고, 실제 금액은 카드사와 세관이 정해요."
+        "text": "드래그 한 번에 카드 수수료와 관부가세까지 더한 금액을 보여 줘요. 그날 기준환율로 계산한 예상액이고, 실제 금액은 카드사와 세관이 정해요. 설정에서 환율만 바꾼 가격으로 돌릴 수도 있어요."
       },
       {
-        "title": "직구 장바구니",
-        "text": "예상 결제 말풍선을 누르면 담겨요. 담은 물건의 합계와 면세 한도(150달러, 미국발 특송 200달러)까지 남은 금액을 알려 줘요."
+        "title": "기록과 저장",
+        "text": "페이지와 팝업에서 확인한 가격이 대화처럼 쌓여요. 하트를 누른 가격은 따로 모여서 합계와 면세 한도(150달러, 미국발 특송 200달러)까지 남은 금액을 알려 줘요."
       }
     ],
     "history": [
@@ -53,7 +53,7 @@
       }
     ],
     "histTitle": "기록",
-    "wishTitle": "장바구니",
+    "wishTitle": "저장한 가격",
     "wish": [
       {
         "name": "레트로 러닝화",
@@ -188,8 +188,8 @@
     "proItems": [
       "무료의 모든 기능",
       "카드 수수료·관부가세를 더한 예상 결제 금액",
-      "직구 장바구니와 면세 한도 확인",
-      "확인한 가격 기록"
+      "페이지와 팝업 계산 기록",
+      "하트로 저장한 가격과 면세 한도 확인"
     ],
     "proCta": "Pro 구입하기",
     "footTitle": "pricetag 소식을 메일로 받아보세요",
@@ -234,15 +234,15 @@
     "tryIt": "Tap the price to try it",
     "proShowTitleA": "Not just the price.",
     "proShowTitleB": "What you’ll actually pay.",
-    "proShowSub": "Pro adds a second bubble under the price with your card’s foreign transaction fees, shipping and Korean import tax included. Items you save add up in a basket that shows how close you are to the duty-free limit.",
+    "proShowSub": "Pro shows one price: what you'll likely pay, with your card's foreign transaction fees, shipping and Korean import tax included. Prices you check build up as history, and the ones you heart add up with how close you are to the duty-free limit.",
     "proFeatures": [
       {
         "title": "Likely total",
-        "text": "One drag shows the price with card fees and import tax added. It’s an estimate at the day’s reference rate; your card company and customs decide the final amount."
+        "text": "One drag shows the price with card fees and import tax added. It's an estimate at the day's reference rate; your card company and customs decide the final amount. You can switch back to the plain conversion in settings."
       },
       {
-        "title": "Shopping basket",
-        "text": "Click the likely total to save it. The basket adds up what you saved and shows what’s left before the duty-free limit (USD 150, or USD 200 for express parcels from the US)."
+        "title": "History and saved prices",
+        "text": "Prices you check on pages and in the popup build up like a chat. Heart one to keep it; saved prices add up and show what's left before the duty-free limit (USD 150, or USD 200 for express parcels from the US)."
       }
     ],
     "history": [
@@ -256,7 +256,7 @@
       }
     ],
     "histTitle": "History",
-    "wishTitle": "Basket",
+    "wishTitle": "Saved",
     "wish": [
       {
         "name": "Retro running shoes",
@@ -391,8 +391,8 @@
     "proItems": [
       "Everything in Free",
       "Likely total with card fees and import tax",
-      "Shopping basket with the duty-free limit",
-      "History of prices you’ve checked"
+      "History from pages and the popup",
+      "Saved prices with the duty-free limit"
     ],
     "proCta": "Buy Pro",
     "footTitle": "Get pricetag news by email",
