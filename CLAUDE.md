@@ -39,7 +39,6 @@ design/tokens.json    pricetag 디자인 시스템 원본 값
 
 ## 남은 일
 
-- 웹스토어에 1.5가 공개되면 `build.py`의 `PRO_PENDING`을 `False`로 바꾸고 빌드한다(구입 버튼 옆 '1.5 버전 출시 예정'이 사라진다).
 - 크롬 웹스토어 링크는 `build.py`의 `STORE_URL`에 있다.
 - 도메인이 정해지면 `build.py`의 `BASE_URL`만 바꾸고 다시 빌드한다. canonical, hreflang, og:url, og:image, JSON-LD, `sitemap.xml`이 모두 이 값을 쓴다.
 - 배포: GitHub Pages(main 브랜치 루트). 처리방침은 호스팅을 GitHub Pages로 적고 있으니 호스팅을 바꾸면 `src/privacy/`도 고친다.

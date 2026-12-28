@@ -8,7 +8,7 @@ OUT = HERE
 BASE_URL = 'https://choo827.github.io/Pricetag-site/'  # GitHub Pages paths are case-sensitive
 STORE_URL = 'https://chromewebstore.google.com/detail/jcchpbkchdipihciiidmgcjedffbhbfb'
 # True until the Web Store serves 1.5, the first version with Pro: shows a "coming" label beside Buy Pro.
-PRO_PENDING = True
+PRO_PENDING = False
 PRO_CHECKOUT_URL = 'https://buy.polar.sh/polar_cl_jsB6UCEhdgsAQFdI3FrQB6f46Ya69ORw26EVZ3aIlEL'
 
 IMG = {
