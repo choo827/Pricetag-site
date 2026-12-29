@@ -187,7 +187,7 @@ button { cursor: pointer; }
 .faq details { border-top: 1px solid var(--line); }
 .faq summary { list-style: none; padding: 22px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 17px; font-weight: 500; cursor: pointer; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; flex: 0 0 auto; font-size: 22px; font-weight: 300; color: var(--brand-text); transition: transform .2s ease; }
+.faq summary::after { content: ""; flex: 0 0 auto; width: 24px; height: 24px; background: var(--brand-text); -webkit-mask: url("img/plus.svg") center / contain no-repeat; mask: url("img/plus.svg") center / contain no-repeat; transition: transform .2s ease; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq p { margin: 0; padding: 0 40px 24px 0; font-size: 16px; line-height: 1.75; color: var(--body); }
 

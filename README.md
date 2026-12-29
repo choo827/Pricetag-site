@@ -57,4 +57,4 @@ Notes for maintaining it are in [`docs/maintaining.md`](docs/maintaining.md) (Ko
 
 ## 🙌 Credits
 
-Imagined and designed by Seungwon Choo, built together with [Claude Code](https://claude.com/claude-code). Exchange rates from [Frankfurter](https://frankfurter.dev/), type is [Pretendard](https://github.com/orioncactus/pretendard) (OFL), photos from Unsplash. The shops in the pictures are made up. Rates are daily reference rates, so every amount is an estimate.
+Imagined and designed by Seungwon Choo, built together with [Claude Code](https://claude.com/claude-code). Exchange rates from [Frankfurter](https://frankfurter.dev/), type is [Pretendard](https://github.com/orioncactus/pretendard), icons are [Unicons](https://iconscout.com/unicons) (OFL), photos from Unsplash. The shops in the pictures are made up. Rates are daily reference rates, so every amount is an estimate.
