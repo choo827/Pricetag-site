@@ -10,19 +10,19 @@
       {
         "name": "레트로 러닝화",
         "original": "¥16,500",
-        "converted": "₩ 157,580",
+        "converted": "₩ 135,848",
         "img": "/_blob/ebf1aa30abec8fb16d4027dc83c132b1"
       },
       {
         "name": "노이즈 캔슬링 헤드폰",
         "original": "$459.99",
-        "converted": "₩ 680,790",
+        "converted": "₩ 615,287",
         "img": "/_blob/5b98db18d59d8eda18a640c5b61ac546"
       },
       {
         "name": "오메가3 1,000mg",
         "original": "$16.96",
-        "converted": "₩ 25,100",
+        "converted": "₩ 22,686",
         "img": "/_blob/0b85690ee5fee7854a15d446710bb32b"
       }
     ],
@@ -44,43 +44,31 @@
     ],
     "history": [
       {
-        "from": "$16.96",
-        "to": "₩ 25,100"
+        "from": "$ 16.96",
+        "to": "₩ 22,686"
       },
       {
-        "from": "$459.99",
-        "to": "₩ 680,790"
+        "from": "$ 38.00",
+        "to": "₩ 50,829"
       }
     ],
     "histTitle": "계산",
     "wishTitle": "저장",
     "wish": [
       {
-        "name": "레트로 러닝화",
-        "note": "¥16,500",
-        "price": "₩ 157,580",
-        "img": "/_blob/ebf1aa30abec8fb16d4027dc83c132b1",
-        "bg": "#2E39A9",
-        "fg": "#FFFFFF",
-        "shadow": "0 4px 16px #2E39A93D"
-      },
-      {
-        "name": "노이즈 캔슬링 헤드폰",
-        "note": "$459.99",
-        "price": "₩ 680,790",
-        "img": "/_blob/5b98db18d59d8eda18a640c5b61ac546",
-        "bg": "#2E39A9",
-        "fg": "#FFFFFF",
-        "shadow": "0 4px 16px #2E39A93D"
-      },
-      {
         "name": "오메가3 1,000mg",
-        "note": "$16.96",
-        "price": "₩ 25,100",
-        "img": "/_blob/0b85690ee5fee7854a15d446710bb32b",
-        "bg": "#2E39A9",
-        "fg": "#FFFFFF",
-        "shadow": "0 4px 16px #2E39A93D"
+        "note": "$ 16.96 → ₩ 22,686",
+        "price": "₩ 23,201"
+      },
+      {
+        "name": "수분 세럼 30ml",
+        "note": "$ 38.00 → ₩ 50,829",
+        "price": "₩ 51,984"
+      },
+      {
+        "name": "캔버스 스니커즈",
+        "note": "$ 72.00 → ₩ 96,308",
+        "price": "₩ 98,495"
       }
     ],
     "howTitle": "사용법은 세 단계면 끝나요",
@@ -107,7 +95,7 @@
     "freePrice": "₩0",
     "freeItems": [
       "161개 통화 드래그 변환",
-      "팝업 계산기와 즐겨찾는 통화 5개",
+      "팝업 계산기, 즐겨찾는 통화 5개와 최근 계산 5개",
       "사용 횟수 제한 없음, 가입 필요 없음"
     ],
     "rateNote": "환율은 Frankfurter가 공식 기관 자료를 바탕으로 발표하는 기준 환율이며, 보통 하루 한 번 갱신돼요. 표시되는 금액은 추정치로, 카드사 청구 금액이나 수수료와 다를 수 있어요.",
@@ -164,7 +152,7 @@
       },
       {
         "q": "내 통화는 어떻게 바꾸나요?",
-        "a": "확장 프로그램의 설정 화면에서 통화 코드나 영문 이름으로 검색해 바꿀 수 있어요. 팝업 계산기에서 자주 쓰는 원래 통화도 5개까지 즐겨찾기로 정할 수 있어요."
+        "a": "확장 프로그램의 설정 화면에서 통화 코드나 이름으로 검색해 바꿀 수 있어요. 팝업 계산기에서 자주 쓰는 원래 통화도 5개까지 즐겨찾기로 정할 수 있어요."
       },
       {
         "q": "개인정보는 안전한가요?",
@@ -206,7 +194,10 @@
     "doneTitle": "등록이 끝났어요",
     "doneText": "새 기능과 소식이 나오면 이 이메일로 알려 드릴게요.",
     "doneHome": "pricetag 홈으로",
-    "doneTip": "소식 메일이 스팸함으로 가지 않게, 받은 확인 메일의 보낸 사람을 연락처에 추가해 두시면 좋아요."
+    "doneTip": "소식 메일이 스팸함으로 가지 않게, 받은 확인 메일의 보낸 사람을 연락처에 추가해 두시면 좋아요.",
+    "wishTotalLabel": "합계",
+    "wishTotal": "₩ 173,680",
+    "wishDuty": "면세 $ 73.03 남음"
   },
   "en": {
     "ctaShort": "Add to Chrome",
@@ -219,19 +210,19 @@
       {
         "name": "Retro running shoes",
         "original": "¥16,500",
-        "converted": "$ 106.45",
+        "converted": "$ 101.58",
         "img": "/_blob/ebf1aa30abec8fb16d4027dc83c132b1"
       },
       {
         "name": "Noise-canceling headphones",
         "original": "$459.99",
-        "converted": "€ 395.59",
+        "converted": "€ 430.65",
         "img": "/_blob/5b98db18d59d8eda18a640c5b61ac546"
       },
       {
         "name": "Hydrating serum 30ml",
         "original": "₩23,000",
-        "converted": "$ 15.54",
+        "converted": "$ 17.19",
         "img": "/_blob/7610fbcd9cb4b60699554673011def27"
       }
     ],
@@ -253,12 +244,12 @@
     ],
     "history": [
       {
-        "from": "₩23,000",
-        "to": "$ 15.54"
+        "from": "¥ 16,500",
+        "to": "$ 101.58"
       },
       {
-        "from": "$459.99",
-        "to": "€ 395.59"
+        "from": "₩ 23,000",
+        "to": "$ 17.19"
       }
     ],
     "histTitle": "Convert",
@@ -266,30 +257,18 @@
     "wish": [
       {
         "name": "Retro running shoes",
-        "note": "¥16,500",
-        "price": "$ 106.45",
-        "img": "/_blob/ebf1aa30abec8fb16d4027dc83c132b1",
-        "bg": "#2E39A9",
-        "fg": "#FFFFFF",
-        "shadow": "0 4px 16px #2E39A93D"
-      },
-      {
-        "name": "Noise-canceling headphones",
-        "note": "$459.99",
-        "price": "€ 395.59",
-        "img": "/_blob/5b98db18d59d8eda18a640c5b61ac546",
-        "bg": "#2E39A9",
-        "fg": "#FFFFFF",
-        "shadow": "0 4px 16px #2E39A93D"
+        "note": "¥ 16,500 → $ 101.58",
+        "price": "$ 103.89"
       },
       {
         "name": "Hydrating serum 30ml",
-        "note": "₩23,000",
-        "price": "$ 15.54",
-        "img": "/_blob/7610fbcd9cb4b60699554673011def27",
-        "bg": "#2E39A9",
-        "fg": "#FFFFFF",
-        "shadow": "0 4px 16px #2E39A93D"
+        "note": "₩ 23,000 → $ 17.19",
+        "price": "$ 17.59"
+      },
+      {
+        "name": "Omega-3 1,000mg",
+        "note": "€ 18.90 → $ 20.19",
+        "price": "$ 20.65"
       }
     ],
     "howTitle": "Three steps. That’s it.",
@@ -316,7 +295,7 @@
     "freePrice": "$0",
     "freeItems": [
       "Drag-to-convert in 161 currencies",
-      "Popup calculator with 5 favorite currencies",
+      "Popup calculator with 5 favorite currencies and your last 5 calculations",
       "Unlimited use, no sign-up"
     ],
     "rateNote": "Rates are reference rates published by Frankfurter from official sources, usually updated once a day. Converted amounts are estimates and may differ from your card issuer’s rate or fees.",
@@ -373,7 +352,7 @@
       },
       {
         "q": "How do I change my currency?",
-        "a": "Open Settings from the extension and search by currency code or English name. You can also pick up to five favorite source currencies for the popup calculator."
+        "a": "Open Settings from the extension and search by currency code or name. You can also pick up to five favorite source currencies for the popup calculator."
       },
       {
         "q": "Is my data safe?",
@@ -415,6 +394,9 @@
     "doneTitle": "You’re on the list",
     "doneText": "We’ll email you when there’s something new.",
     "doneHome": "Back to pricetag",
-    "doneTip": "To keep our emails out of spam, add the sender of the confirmation email to your contacts."
+    "doneTip": "To keep our emails out of spam, add the sender of the confirmation email to your contacts.",
+    "wishTotalLabel": "Total",
+    "wishTotal": "$ 142.13",
+    "wishDuty": ""
   }
 }

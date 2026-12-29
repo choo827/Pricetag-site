@@ -12,10 +12,11 @@ PRO_PENDING = False
 PRO_CHECKOUT_URL = 'https://buy.polar.sh/polar_cl_jsB6UCEhdgsAQFdI3FrQB6f46Ya69ORw26EVZ3aIlEL'
 
 IMG = {
-    '레트로 러닝화': 'shoe.webp', 'Retro running shoes': 'shoe.webp',
+    '캔버스 스니커즈': 'shoe.webp', '레트로 러닝화': 'shoe.webp', 'Retro running shoes': 'shoe.webp',
     '노이즈 캔슬링 헤드폰': 'headphones.webp', 'Noise-canceling headphones': 'headphones.webp',
     '오메가3 1,000mg': 'supplement.webp',
-    'Hydrating serum 30ml': 'serum.webp',
+    'Omega-3 1,000mg': 'supplement.webp',
+    '수분 세럼 30ml': 'serum.webp', 'Hydrating serum 30ml': 'serum.webp',
 }
 META = {
     'ko': {
@@ -41,6 +42,9 @@ META = {
         'privacyDesc': 'How the pricetag Chrome extension and website handle your information.',
     },
 }
+# The extension's own icons (PRO_ICONS in its pro.js).
+HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.16,5A6.29,6.29,0,0,0,12,4.36a6.27,6.27,0,0,0-8.16,9.48l6.21,6.22a2.78,2.78,0,0,0,3.9,0l6.21-6.22A6.27,6.27,0,0,0,20.16,5Zm-1.41,7.46-6.21,6.21a.76.76,0,0,1-1.08,0L5.25,12.43a4.29,4.29,0,0,1,0-6,4.27,4.27,0,0,1,6,0,1,1,0,0,0,1.42,0,4.27,4.27,0,0,1,6,0A4.29,4.29,0,0,1,18.75,12.43Z"/></svg>'
+CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2FCC71"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ON, LAZY = ' class="is-on"', ' loading="lazy"'
 GUESS = '      if (!l && !/^ko/i.test(navigator.language || "")) location.replace("{}");\n'
 ROBOTS = '<meta name="robots" content="noindex">\n'
@@ -151,12 +155,15 @@ def page(lang):
           <span class="chat chat-to num">{e(h["to"])}</span>''' for h in c['history'])
 
     wish = '\n'.join(f'''          <div class="wish">
+            <img src="{a}img/{IMG[w["name"]]}" alt="" width="40" height="40" loading="lazy">
             <div class="wish-l">
-              <img src="{a}img/{IMG[w["name"]]}" alt="" width="40" height="40" loading="lazy">
-              <div style="min-width:0"><div class="wish-name">{e(w["name"])}</div><div class="wish-note num">{e(w["note"])}</div></div>
+              <div class="wish-name">{e(w["name"])}</div>
+              <div class="wish-note num">{e(w["note"])}</div>
+              <div class="wish-price num">{e(w["price"])}</div>
             </div>
-            <span class="wish-price num">{e(w["price"])}</span>
+            <span class="wish-heart">{HEART}</span>
           </div>''' for w in c['wish'])
+    duty = f'<span class="wish-duty num">{CHECK}{e(c["wishDuty"])}</span>' if c['wishDuty'] else ''
 
     free_items = ''.join(f'<li>{e(x)}</li>' for x in c['freeItems'])
     pro_items = ''.join(f'<li>{e(x)}</li>' for x in c['proItems'])
@@ -246,8 +253,9 @@ def page(lang):
           <span class="popup-t">{e(c["histTitle"])}</span>
 {history}
         </div>
-        <div class="popup" style="gap:0">
-          <span class="popup-t" style="padding-bottom:12px">{e(c["wishTitle"])}</span>
+        <div class="popup" style="gap:8px">
+          <span class="popup-t">{e(c["wishTitle"])}</span>
+          <div class="wish-sum"><div><span class="wish-note">{e(c["wishTotalLabel"])}</span><b class="num">{e(c["wishTotal"])}</b></div>{duty}</div>
 {wish}
         </div>
       </div>
