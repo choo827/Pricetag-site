@@ -9,9 +9,13 @@
 
 PriceTag is a Chrome extension by Seungwon Choo. This repository holds its [website](https://choo827.github.io/Pricetag-site/en/) and tells the story of how it was designed. The extension's own code is private.
 
-## 🛒 The problem
+## ⚽ Why I made it
 
-Shopping on an overseas store means leaving the page: open a tab, type the amount, pick two currencies, come back. PriceTag keeps you where you are. The price you select is the question, and the answer appears under it.
+I like browsing overseas stores, mostly for football and baseball merchandise. Every price is in a foreign currency, and searching Google for the won-to-dollar rate each time got tiresome.
+
+The hint was in the Google Translate extension I use every day. You select some words and the translation appears. **Why not translate the price the same way?** That is why PriceTag calls itself a currency translator, not a converter.
+
+I built the first version in 2023 and rebuilt it with AI in 2026. Writing a single regular expression was hard for me. Work that would have taken me a year alone took AI a day, and it carried the project to the finish I had only been able to picture. The goal was never to have the most users. It was to finish the thing exactly as I imagined it.
 
 ## 💬 One idea, carried through
 
@@ -53,4 +57,4 @@ Notes for maintaining it are in [`docs/maintaining.md`](docs/maintaining.md) (Ko
 
 ## 🙌 Credits
 
-Designed and made by Seungwon Choo with [Claude Code](https://claude.com/claude-code). Exchange rates from [Frankfurter](https://frankfurter.dev/), type is [Pretendard](https://github.com/orioncactus/pretendard) (OFL), photos from Unsplash. The shops in the pictures are made up. Rates are daily reference rates, so every amount is an estimate.
+Imagined and designed by Seungwon Choo, built together with [Claude Code](https://claude.com/claude-code). Exchange rates from [Frankfurter](https://frankfurter.dev/), type is [Pretendard](https://github.com/orioncactus/pretendard) (OFL), photos from Unsplash. The shops in the pictures are made up. Rates are daily reference rates, so every amount is an estimate.
