@@ -37,6 +37,10 @@ design/tokens.json    pricetag 디자인 시스템 원본 값
 
 `assets/site.js`의 `MAILCHIMP_URL`과 `build.py` 템플릿의 `<form action>`에 같은 가입 주소가 들어 있다. 제출은 JSONP(`/post-json?...&c=콜백`)로 페이지 안에서 처리하고, 주소에 `f_id`를 붙이지 않는다(붙이면 새 Mailchimp 폼이 LANG 같은 숨김 값을 버린다). 자바스크립트가 없으면 Mailchimp로 일반 전송된다. 함께 보내는 값은 `EMAIL`, 숨김 필드 `LANG`(ko/en), 스팸 방지 칸 `b_7a4b34e1ab518009c85cb469d_03c1a33707`(비워 둬야 함)이다. Mailchimp 쪽에는 LANG 필드(숨김)와 이중 확인이 설정돼 있다. 이 값들의 이름을 바꾸지 않는다. 확인 링크를 누르면 Mailchimp가 `subscribed.html`로 보낸다(Forms → Basic subscribe form의 Success 단계 설정). 이 페이지는 저장된 언어 선택이 없고 브라우저 언어가 한국어가 아니면 영문 페이지로 넘어간다.
 
+## README
+
+- `README.md`(영어)와 `README.ko.md`는 공개 포트폴리오다. 관리 메모는 `docs/maintaining.md`에 둔다. 확장 프로그램 코드·기획안·가격 전략은 비공개이니 여기에 쓰지 않는다. 데모와 화면(`docs/images/`)은 확장 프로그램 저장소에서 복사한다.
+
 ## 남은 일
 
 - **확장 프로그램 1.6이 웹스토어에 공개되면** `src/privacy/ko.html`·`en.html`에서 팝업 기록을 휴지통 버튼으로 한꺼번에 지운다는 문장을 고친다. 1.6부터는 기록마다 하나씩 지운다. 1.5가 공개된 동안은 지금 문장이 맞다.
