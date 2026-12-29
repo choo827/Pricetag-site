@@ -29,11 +29,36 @@
       : (dark ? "Switch to light mode" : "Switch to dark mode"));
   }
   if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    var switchTheme = function () {
       var next = isDark() ? "light" : "dark";
       root.setAttribute("data-theme", next);
       store("pt-theme", next);
       labelTheme();
+    };
+    // The new sun or moon turns into place.
+    var turnIcon = function () {
+      if (!themeBtn.animate) return;
+      Array.prototype.forEach.call(themeBtn.querySelectorAll("svg"), function (icon) {
+        icon.animate([{ opacity: 0, transform: "rotate(-90deg) scale(.6)" }, { opacity: 1, transform: "none" }],
+          { duration: 400, easing: "cubic-bezier(0.2, 0, 0, 1)" });
+      });
+    };
+    themeBtn.addEventListener("click", function () {
+      if (calm && calm.matches) { switchTheme(); return; }
+      if (!document.startViewTransition) { switchTheme(); turnIcon(); return; }
+      var box = themeBtn.getBoundingClientRect();
+      var x = box.left + box.width / 2, y = box.top + box.height / 2;
+      var far = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      root.classList.add("theme-switch");
+      var change = document.startViewTransition(function () { switchTheme(); });
+      change.ready.then(function () {
+        turnIcon();
+        root.animate({ clipPath: ["circle(0 at " + x + "px " + y + "px)", "circle(" + far + "px at " + x + "px " + y + "px)"] },
+          { duration: 400, easing: "cubic-bezier(0.2, 0, 0, 1)", pseudoElement: "::view-transition-new(root)" });
+      }, function () {});
+      var done = function () { root.classList.remove("theme-switch"); };
+      change.finished.then(done, done);
     });
     labelTheme();
   }
@@ -190,6 +215,8 @@
   function say(msg, kind) {
     statusEl.textContent = msg;
     statusEl.className = "status" + (kind ? " is-" + kind : "");
+    void statusEl.offsetWidth; // so the same message arrives again
+    statusEl.classList.add("is-new");
   }
 
   if (form) {

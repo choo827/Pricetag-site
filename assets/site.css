@@ -77,18 +77,28 @@ button { cursor: pointer; }
 .brand img { width: 34px; height: 34px; }
 .brand span { font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
 .header-tools { display: flex; align-items: center; gap: 12px; }
-.lang { display: flex; padding: 3px; border-radius: 32px; background: var(--chip); }
-.lang a { border-radius: 32px; padding: 8px 14px; font-size: 13px; font-weight: 500; color: var(--muted); }
-.lang a[aria-current="true"] { background: #FFFFFF; color: #000000; }
+.lang { display: grid; padding: 3px; border-radius: 32px; background: var(--chip); }
+.lang a { border-radius: 32px; padding: 8px 14px; font-size: 13px; font-weight: 500; color: var(--muted); grid-row: 1; text-align: center; transition: color 120ms, transform 120ms cubic-bezier(0.2, 0, 0, 1); }
+.lang a:first-of-type { grid-column: 1; }
+.lang a:last-of-type { grid-column: 2; }
+.lang a:hover { color: var(--ink); }
+.lang a:active { transform: scale(.96); }
+.lang a[aria-current="true"], .lang a[aria-current="true"]:hover { color: #000000; }
+/* The white pill is its own element, so it can slide to the other side. */
+.lang-pill { grid-row: 1; grid-column: 1; border-radius: 32px; background: #FFFFFF; }
+.lang:has(a:last-of-type[aria-current="true"]) .lang-pill { grid-column: 2; }
 .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--chip); color: var(--ink); display: flex; align-items: center; justify-content: center; }
+.icon-btn { transition: background-color 120ms, transform 120ms cubic-bezier(0.2, 0, 0, 1); }
+.icon-btn:hover { background: var(--line); }
+.icon-btn:active { transform: scale(.92); }
 .icon-btn .moon { display: block; } .icon-btn .sun { display: none; }
 :root[data-theme="dark"] .icon-btn .moon { display: none; } :root[data-theme="dark"] .icon-btn .sun { display: block; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .icon-btn .moon { display: none; }
   :root:not([data-theme="light"]) .icon-btn .sun { display: block; }
-  :root:not([data-theme="light"]) .lang a[aria-current="true"] { background: #EEF0FF; }
+  :root:not([data-theme="light"]) .lang-pill { background: #EEF0FF; }
 }
-:root[data-theme="dark"] .lang a[aria-current="true"] { background: #EEF0FF; }
+:root[data-theme="dark"] .lang-pill { background: #EEF0FF; }
 
 /* hero */
 .hero { padding: 56px 64px 112px; }
@@ -114,7 +124,9 @@ button { cursor: pointer; }
 .price { border: none; background: transparent; color: var(--ink); font-size: 26px; font-weight: 500; padding: 2px 6px; margin-left: -6px; border-radius: 4px; }
 /* The selection sweeps across the price like a drag, then the bubble answers. */
 .price { background: linear-gradient(rgba(46, 57, 169, .12), rgba(46, 57, 169, .12)) no-repeat left / 0 100%; }
-.price[aria-pressed="true"] { background-size: 100% 100%; transition: background-size 300ms cubic-bezier(0.2, 0, 0, 1); }
+.price { transition: transform 120ms cubic-bezier(0.2, 0, 0, 1); }
+.price:active { transform: scale(.96); }
+.price[aria-pressed="true"] { background-size: 100% 100%; transition: background-size 300ms cubic-bezier(0.2, 0, 0, 1), transform 120ms cubic-bezier(0.2, 0, 0, 1); }
 .bubble {
   position: absolute; left: 0; top: 46px; background: var(--surface); color: var(--ink);
   padding: 9px 20px; border-radius: 0 32px 32px 20px; box-shadow: var(--shadow-raised);
@@ -129,6 +141,8 @@ button { cursor: pointer; }
 .dots { display: flex; gap: 2px; }
 .dots button { width: 28px; height: 28px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; }
 .dots span { display: block; height: 8px; width: 8px; border-radius: 4px; background: var(--line); transition: width .3s ease, background .3s ease; }
+.dots button:hover span { background: var(--muted); }
+.dots button:active span { transform: scale(.8); }
 .dots button[aria-current="true"] span { width: 20px; background: var(--brand); }
 
 /* steps */
@@ -193,8 +207,12 @@ button { cursor: pointer; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ""; flex: 0 0 auto; width: 24px; height: 24px; background: var(--brand-text); -webkit-mask: url("img/plus.svg") center / contain no-repeat; mask: url("img/plus.svg") center / contain no-repeat; transition: transform .2s ease; }
 .faq details[open] summary::after { transform: rotate(45deg); }
-.faq details[open] p { animation: answer 200ms cubic-bezier(0.2, 0, 0, 1); }
-@keyframes answer { from { opacity: 0; transform: translateY(-8px); } }
+.faq summary { transition: color 120ms; }
+.faq summary:hover { color: var(--brand-text); }
+/* Opens and closes smoothly; browsers without ::details-content just switch. */
+.faq details { interpolate-size: allow-keywords; }
+.faq details::details-content { height: 0; opacity: 0; overflow: hidden; transition: height 200ms cubic-bezier(0.2, 0, 0, 1), opacity 200ms, content-visibility 200ms allow-discrete; }
+.faq details[open]::details-content { height: auto; opacity: 1; }
 .faq p { margin: 0; padding: 0 40px 24px 0; font-size: 16px; line-height: 1.75; color: var(--body); }
 
 /* footer */
@@ -205,7 +223,13 @@ button { cursor: pointer; }
 .signup { display: flex; gap: 10px; width: 100%; max-width: 420px; }
 .signup input[type="email"] { flex: 1 1 0; min-width: 0; background: #FFFFFF; border: none; color: #000000; font-size: 15px; padding: 14px 18px; border-radius: 32px; }
 .signup button { background: #000000; color: #FFFFFF; border: none; font-weight: 500; font-size: 15px; padding: 14px 22px; border-radius: 32px; white-space: nowrap; }
+.signup button { transition: opacity 120ms, transform 120ms cubic-bezier(0.2, 0, 0, 1); }
+.signup button:active:not([disabled]) { transform: scale(.96); }
 .signup button[disabled] { opacity: .6; cursor: default; }
+.signup input[type="email"] { box-shadow: 0 0 0 0 #8C93E0; transition: box-shadow 120ms; }
+.signup input[type="email"]:focus { outline: none; box-shadow: 0 0 0 3px #8C93E0; }
+.status.is-new { animation: answer 200ms cubic-bezier(0.2, 0, 0, 1); }
+@keyframes answer { from { opacity: 0; transform: translateY(-8px); } }
 .hp { position: absolute; left: -5000px; }
 .status { min-height: 24px; margin: 0; font-size: 15px; line-height: 1.6; }
 .status.is-ok { color: #FFFFFF; }
@@ -244,6 +268,18 @@ button { cursor: pointer; }
 .legal table:not(:has(thead)) { min-width: 0; }
 .legal table:not(:has(thead)) th { width: 32%; }
 
+/* Switching language is a new page: it cross-fades, and the pill slides over. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .lang-pill { view-transition-name: lang-pill; }
+  .lang a:first-of-type { view-transition-name: lang-first; }
+  .lang a:last-of-type { view-transition-name: lang-last; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 200ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+}
+/* Switching theme: the new colours open in a circle from the button (site.js). */
+:root.theme-switch .lang > * { view-transition-name: none; }
+:root.theme-switch::view-transition-old(root), :root.theme-switch::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 /* responsive */
 @media (max-width: 860px) {
   .header { padding: 16px 20px; gap: 12px; }
@@ -269,5 +305,6 @@ button { cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .faq details::details-content { transition: none !important; }
   html { scroll-behavior: auto; }
 }

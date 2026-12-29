@@ -103,6 +103,7 @@ def top(lang, m, c, a, ko_href, en_href, other_href, home_href, title, desc, noi
   </a>
   <div class="header-tools">
     <nav class="lang" aria-label="Language">
+      <i class="lang-pill" aria-hidden="true"></i>
       <a href="{ko_href}" hreflang="ko" lang="ko" data-lang-link="ko" aria-current="{"true" if lang == "ko" else "false"}">한국어</a>
       <a href="{en_href}" hreflang="en" lang="en" data-lang-link="en" aria-current="{"true" if lang == "en" else "false"}">English</a>
     </nav>
