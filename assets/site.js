@@ -127,24 +127,26 @@
   // ---------- arriving on scroll, once ----------
   // Everything is visible without this script. Only what is still below the
   // screen is hidden first, so nothing on screen blinks, and nothing replays.
-  var ENTER = "cubic-bezier(0.2, 0, 0, 1)";
-  var RISE = { frames: [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], ms: 400 };
+  // Slower than the extension on purpose: things float up while you read,
+  // with a long, soft landing, instead of being laid out before you.
+  var FLOAT = "cubic-bezier(0.3, 0.5, 0.3, 1)";
+  var RISE = { frames: [{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }], ms: 1000 };
   // Bubbles grow out of their own square corner, given as the origin.
   function grow(origin) {
-    return { frames: [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], ms: 200, origin: origin };
+    return { frames: [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], ms: 700, origin: origin };
   }
-  var POP = { frames: [{ transform: "scale(1)" }, { transform: "scale(1.2)" }, { transform: "scale(1)" }], ms: 200, visible: true };
+  var POP = { frames: [{ transform: "scale(1)" }, { transform: "scale(1.2)" }, { transform: "scale(1)" }], ms: 400, visible: true };
 
   // [group, what moves in it, how, delay between items, delay before the first]
   var ARRIVALS = [
     [".step", ".step-n", grow("bottom left"), 0, 0],
-    [".step", ".step-t, p", RISE, 60, 60],
-    [".grid2", ".card, .plan", RISE, 60, 0],
-    [".pro-points", ".pro-point", RISE, 60, 0],
+    [".step", ".step-t, p", RISE, 120, 150],
+    [".grid2", ".card, .plan", RISE, 150, 0],
+    [".pro-points", ".pro-point", RISE, 150, 0],
     // The calculator reads as a chat: the amount, then its answer.
-    [".popup", ".chat", null, 250, 0],
-    [".popup", ".wish", RISE, 120, 0],
-    [".popup", ".wish-heart", POP, 120, 400],
+    [".popup", ".chat", null, 450, 200],
+    [".popup", ".wish", RISE, 180, 200],
+    [".popup", ".wish-heart", POP, 180, 1000],
     [".footer-in", "img", grow("bottom left"), 0, 0]
   ];
 
@@ -155,7 +157,7 @@
         m.el.style.opacity = "";
         if (!animate) return;
         if (m.how.origin) m.el.style.transformOrigin = m.how.origin;
-        m.el.animate(m.how.frames, { duration: m.how.ms, delay: m.delay, easing: ENTER, fill: "backwards" });
+        m.el.animate(m.how.frames, { duration: m.how.ms, delay: m.delay, easing: FLOAT, fill: "backwards" });
       });
       waiting = waiting.filter(function (g) { return g !== group; });
       seen.unobserve(group.el);
@@ -167,7 +169,7 @@
         if (entry.isIntersecting) play(group, true);
         else if (entry.boundingClientRect.bottom < 0) play(group, false); // jumped past it
       });
-    }, { threshold: .2 });
+    }, { threshold: .2, rootMargin: "0px 0px -8% 0px" });
 
     ARRIVALS.forEach(function (rule) {
       Array.prototype.forEach.call(document.querySelectorAll(rule[0]), function (el, nth) {
@@ -175,7 +177,7 @@
         var group = waiting.filter(function (g) { return g.el === el; })[0];
         if (!group) { group = { el: el, moves: [] }; waiting.push(group); }
         // Steps sit side by side, so each starts a beat after the one before.
-        var first = rule[4] + (rule[0] === ".step" ? nth * 120 : 0);
+        var first = rule[4] + (rule[0] === ".step" ? nth * 200 : 0);
         Array.prototype.forEach.call(el.querySelectorAll(rule[1]), function (item, i) {
           var how = rule[2] || grow(item.classList.contains("chat-from") ? "top right" : "top left");
           if (!how.visible) item.style.opacity = "0";

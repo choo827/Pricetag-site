@@ -135,7 +135,7 @@ button { cursor: pointer; }
 .bubble[hidden] { display: none; }
 /* Grows out of its square corner, as in the extension. */
 .bubble { transform-origin: top left; }
-.bubble.pop { animation: pop 200ms cubic-bezier(0.2, 0, 0, 1); }
+.bubble.pop { animation: pop 400ms cubic-bezier(0.2, 0, 0, 1); }
 @keyframes pop { from { opacity: 0; transform: scale(.92); } }
 .try { font-size: 13px; color: var(--muted); }
 .dots { display: flex; gap: 2px; }
