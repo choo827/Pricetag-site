@@ -187,7 +187,7 @@ button { cursor: pointer; }
 /* pricing */
 .plan { border-radius: 16px; padding: 36px 32px; display: flex; flex-direction: column; gap: 24px; }
 .plan-free { background: var(--surface); box-shadow: var(--shadow); }
-.plan-pro { background: var(--brand); color: #FFFFFF; border-radius: 16px 16px 16px 0; box-shadow: var(--shadow-brand); }
+.plan-pro { background: var(--brand); color: #FFFFFF; box-shadow: var(--shadow-brand); }
 .plan-name { font-weight: 500; font-size: 18px; }
 .plan-price { font-weight: 700; font-size: 36px; }
 .plan ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5; }

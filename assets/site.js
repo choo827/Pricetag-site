@@ -130,15 +130,18 @@
   // Slower than the extension on purpose: things float up while you read,
   // with a long, soft landing, instead of being laid out before you.
   var FLOAT = "cubic-bezier(0.3, 0.5, 0.3, 1)";
-  var RISE = { frames: [{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }], ms: 1000 };
+  var RISE = { frames: [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 1, transform: "none" }], ms: 1200 };
   // Bubbles grow out of their own square corner, given as the origin.
   function grow(origin) {
-    return { frames: [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], ms: 700, origin: origin };
+    return { frames: [{ opacity: 0, transform: "scale(.92)" }, { opacity: 1, transform: "none" }], ms: 900, origin: origin };
   }
-  var POP = { frames: [{ transform: "scale(1)" }, { transform: "scale(1.2)" }, { transform: "scale(1)" }], ms: 400, visible: true };
+  var POP = { frames: [{ transform: "scale(1)" }, { transform: "scale(1.08)" }, { transform: "scale(1)" }], ms: 600, visible: true };
 
   // [group, what moves in it, how, delay between items, delay before the first]
+  // null for "what moves" means the element itself.
   var ARRIVALS = [
+    [".section .eyebrow, .section .h2", null, RISE, 0, 0],
+    [".section .lead", null, RISE, 0, 150],
     [".step", ".step-n", grow("bottom left"), 0, 0],
     [".step", ".step-t, p", RISE, 120, 150],
     [".grid2", ".card, .plan", RISE, 150, 0],
@@ -178,7 +181,7 @@
         if (!group) { group = { el: el, moves: [] }; waiting.push(group); }
         // Steps sit side by side, so each starts a beat after the one before.
         var first = rule[4] + (rule[0] === ".step" ? nth * 200 : 0);
-        Array.prototype.forEach.call(el.querySelectorAll(rule[1]), function (item, i) {
+        Array.prototype.forEach.call(rule[1] ? el.querySelectorAll(rule[1]) : [el], function (item, i) {
           var how = rule[2] || grow(item.classList.contains("chat-from") ? "top right" : "top left");
           if (!how.visible) item.style.opacity = "0";
           group.moves.push({ el: item, how: how, delay: first + i * rule[3] });

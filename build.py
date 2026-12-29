@@ -1,5 +1,13 @@
 """Builds index.html, privacy.html (ko) and en/ from src/content.json and src/privacy/*.html. Run: python3 build.py"""
-import json, html, os
+import hashlib, json, html, os
+
+
+def versioned(name):
+    """site.css?v=<hash>: a page always loads the style and script it was built
+    with, never a newer or older copy from the browser's cache."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", name), "rb") as f:
+        return f"{name}?v={hashlib.sha256(f.read()).hexdigest()[:8]}"
+
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -81,7 +89,7 @@ def top(lang, m, c, a, ko_href, en_href, other_href, home_href, title, desc, noi
 <meta name="twitter:card" content="summary_large_image">
 {extra_head}<link rel="icon" href="{a}img/pricetag-mark.svg" type="image/svg+xml">
 <link rel="preload" href="{a}fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{a}site.css">
+<link rel="stylesheet" href="{a}{versioned("site.css")}">
 <script>
   (function () {{
     try {{
@@ -313,7 +321,7 @@ def page(lang):
   </div>
 </footer>
 
-<script src="{a}site.js" defer></script>
+<script src="{a}{versioned("site.js")}" defer></script>
 </body>
 </html>
 '''
@@ -347,7 +355,7 @@ def bottom(m, a, privacy_current=False):
   </div>
 </footer>
 
-<script src="{a}site.js" defer></script>
+<script src="{a}{versioned("site.js")}" defer></script>
 </body>
 </html>
 '''
