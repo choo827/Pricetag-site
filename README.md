@@ -9,18 +9,18 @@
 
 PriceTag is a Chrome extension by Seungwon Choo. This repository holds its [website](https://choo827.github.io/Pricetag-site/en/) and tells the story of how it was designed. The extension's own code is private.
 
-## The problem
+## 🛒 The problem
 
 Shopping on an overseas store means leaving the page: open a tab, type the amount, pick two currencies, come back. PriceTag keeps you where you are. The price you select is the question, and the answer appears under it.
 
-## One idea, carried through
+## 💬 One idea, carried through
 
 A converted price is something the page *says back to you*, so it is a speech bubble. The bubble is round except for **one square corner, which always points at the price it came from**. The logo is the same shape, and everything else follows from that rule:
 
-- Bubbles are for prices only. Statuses, fields and buttons look like something else.
-- One blue, reserved for the converted price and the main action.
-- Motion explains. A bubble grows out of its square corner, and its buttons slide out from behind it.
-- Anything you delete can be brought back for a few seconds.
+- 🏷️ Bubbles are for prices only. Statuses, fields and buttons look like something else.
+- 🔵 One blue, reserved for the converted price and the main action.
+- ✨ Motion explains. A bubble grows out of its square corner, and its buttons slide out from behind it.
+- ↩️ Anything you delete can be brought back for a few seconds.
 
 <p>
 <img src="docs/images/popup-convert-en.png" width="300" alt="The popup calculator, with past answers laid out like a chat">
@@ -29,7 +29,7 @@ A converted price is something the page *says back to you*, so it is a speech bu
 
 The values are in [`design/tokens.json`](design/tokens.json).
 
-## Decisions behind it
+## 🤔 Decisions behind it
 
 | Question | Choice | Why |
 |---|---|---|
@@ -41,7 +41,7 @@ The values are in [`design/tokens.json`](design/tokens.json).
 
 It uses no frameworks and no packages. It speaks Korean and English down to its screen reader labels, and follows dark mode and reduced motion.
 
-## This website
+## 🌐 This website
 
 Plain HTML, CSS and JavaScript on GitHub Pages, in two languages, with its fonts and images included and no analytics. A short [Python script](build.py) builds the pages from [one content file](src/content.json).
 
@@ -51,6 +51,6 @@ python3 build.py
 
 Notes for maintaining it are in [`docs/maintaining.md`](docs/maintaining.md) (Korean).
 
-## Credits
+## 🙌 Credits
 
 Designed and made by Seungwon Choo with [Claude Code](https://claude.com/claude-code). Exchange rates from [Frankfurter](https://frankfurter.dev/), type is [Pretendard](https://github.com/orioncactus/pretendard) (OFL), photos from Unsplash. The shops in the pictures are made up. Rates are daily reference rates, so every amount is an estimate.
