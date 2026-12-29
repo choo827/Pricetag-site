@@ -57,4 +57,4 @@ python3 build.py
 
 ## 🙌 만든 사람
 
-추승원이 생각하고 디자인했고, [Claude Code](https://claude.com/claude-code)와 함께 만들었습니다. 환율은 [Frankfurter](https://frankfurter.dev/), 글꼴은 [Pretendard](https://github.com/orioncactus/pretendard), 아이콘은 [Unicons](https://iconscout.com/unicons)(OFL), 사진은 Unsplash를 썼습니다. 사진 속 쇼핑몰은 지어낸 것입니다. 하루 한 번 바뀌는 기준 환율이라 모든 금액은 예상액입니다.
+추승원이 생각하고 디자인했고, [Claude Code](https://claude.com/claude-code)와 함께 만들었습니다. 환율은 [Frankfurter](https://frankfurter.dev/), 글꼴은 [Pretendard](https://github.com/orioncactus/pretendard)(OFL), 아이콘은 [Unicons](https://iconscout.com/unicons), 사진은 Unsplash를 썼습니다. 사진 속 쇼핑몰은 지어낸 것입니다. 하루 한 번 바뀌는 기준 환율이라 모든 금액은 예상액입니다.
