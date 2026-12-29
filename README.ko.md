@@ -27,7 +27,7 @@ PriceTag는 추승원이 만든 크롬 확장 프로그램입니다. 이 저장�
 - ↩️ 지운 것은 몇 초 동안 되돌릴 수 있습니다.
 
 <p>
-<img src="docs/images/popup-convert-en.png" width="300" alt="지난 답이 채팅처럼 쌓이는 팝업 계산기">
+<img src="docs/images/popup-convert-en.png" width="300" alt="통화 칩이 떠 있고 지난 답이 채팅처럼 쌓이는 팝업 계산기">
 <img src="docs/images/popup-saved-ko.png" width="300" alt="저장한 가격의 합계와 면세 상태">
 </p>
 

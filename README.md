@@ -27,7 +27,7 @@ A converted price is something the page *says back to you*, so it is a speech bu
 - ↩️ Anything you delete can be brought back for a few seconds.
 
 <p>
-<img src="docs/images/popup-convert-en.png" width="300" alt="The popup calculator, with past answers laid out like a chat">
+<img src="docs/images/popup-convert-en.png" width="300" alt="The popup calculator with its currency tray open, and past answers laid out like a chat">
 <img src="docs/images/popup-saved-ko.png" width="300" alt="Saved prices in Korean, with their total and the duty-free state">
 </p>
 
