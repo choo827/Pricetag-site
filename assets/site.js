@@ -54,11 +54,13 @@
   var demo = document.querySelector(".browser");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var current = 0, timer = null, popTimer = null, paused = false;
+  var DRAG_MS = 300; // the selection sweep on .price in site.css
 
+  function selectPrice(on) { priceBtn.setAttribute("aria-pressed", on ? "true" : "false"); }
   function showBubble(on, animate) {
     if (!bubble || !priceBtn) return;
     bubble.hidden = !on;
-    priceBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    selectPrice(on);
     bubble.classList.remove("pop");
     if (on && animate) { void bubble.offsetWidth; bubble.classList.add("pop"); }
   }
@@ -73,7 +75,11 @@
     bubble.textContent = it.converted;
     showBubble(false);
     clearTimeout(popTimer);
-    popTimer = setTimeout(function () { showBubble(true, true); }, reduce ? 0 : 450);
+    // Drag across the price first; the bubble comes when the drag ends.
+    popTimer = setTimeout(function () {
+      selectPrice(true);
+      popTimer = setTimeout(function () { showBubble(true, true); }, reduce ? 0 : DRAG_MS);
+    }, reduce ? 0 : 450);
   }
   function start() {
     clearInterval(timer);
@@ -81,7 +87,7 @@
     timer = setInterval(function () { if (!paused) go(current + 1); }, SLIDE_SECONDS * 1000);
   }
   if (priceBtn) {
-    priceBtn.addEventListener("click", function () { showBubble(bubble.hidden, true); });
+    priceBtn.addEventListener("click", function () { clearTimeout(popTimer); showBubble(bubble.hidden, true); });
     Array.prototype.forEach.call(dots, function (d, k) { d.addEventListener("click", function () { go(k); start(); }); });
     if (demo) {
       demo.addEventListener("mouseenter", function () { paused = true; });
@@ -89,7 +95,74 @@
       demo.addEventListener("focusin", function () { paused = true; });
       demo.addEventListener("focusout", function () { paused = false; });
     }
+    if (!reduce) go(0);
     start();
+  }
+
+  // ---------- arriving on scroll, once ----------
+  // Everything is visible without this script. Only what is still below the
+  // screen is hidden first, so nothing on screen blinks, and nothing replays.
+  var ENTER = "cubic-bezier(0.2, 0, 0, 1)";
+  var RISE = { frames: [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], ms: 400 };
+  // Bubbles grow out of their own square corner, given as the origin.
+  function grow(origin) {
+    return { frames: [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], ms: 200, origin: origin };
+  }
+  var POP = { frames: [{ transform: "scale(1)" }, { transform: "scale(1.2)" }, { transform: "scale(1)" }], ms: 200, visible: true };
+
+  // [group, what moves in it, how, delay between items, delay before the first]
+  var ARRIVALS = [
+    [".step", ".step-n", grow("bottom left"), 0, 0],
+    [".step", ".step-t, p", RISE, 60, 60],
+    [".grid2", ".card, .plan", RISE, 60, 0],
+    [".pro-points", ".pro-point", RISE, 60, 0],
+    // The calculator reads as a chat: the amount, then its answer.
+    [".popup", ".chat", null, 250, 0],
+    [".popup", ".wish", RISE, 120, 0],
+    [".popup", ".wish-heart", POP, 120, 400],
+    [".footer-in", "img", grow("bottom left"), 0, 0]
+  ];
+
+  if (!reduce && "IntersectionObserver" in window && "animate" in Element.prototype) {
+    var waiting = [];
+    var play = function (group, animate) {
+      group.moves.forEach(function (m) {
+        m.el.style.opacity = "";
+        if (!animate) return;
+        if (m.how.origin) m.el.style.transformOrigin = m.how.origin;
+        m.el.animate(m.how.frames, { duration: m.how.ms, delay: m.delay, easing: ENTER, fill: "backwards" });
+      });
+      waiting = waiting.filter(function (g) { return g !== group; });
+      seen.unobserve(group.el);
+    };
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var group = waiting.filter(function (g) { return g.el === entry.target; })[0];
+        if (!group) return;
+        if (entry.isIntersecting) play(group, true);
+        else if (entry.boundingClientRect.bottom < 0) play(group, false); // jumped past it
+      });
+    }, { threshold: .2 });
+
+    ARRIVALS.forEach(function (rule) {
+      Array.prototype.forEach.call(document.querySelectorAll(rule[0]), function (el, nth) {
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        var group = waiting.filter(function (g) { return g.el === el; })[0];
+        if (!group) { group = { el: el, moves: [] }; waiting.push(group); }
+        // Steps sit side by side, so each starts a beat after the one before.
+        var first = rule[4] + (rule[0] === ".step" ? nth * 120 : 0);
+        Array.prototype.forEach.call(el.querySelectorAll(rule[1]), function (item, i) {
+          var how = rule[2] || grow(item.classList.contains("chat-from") ? "top right" : "top left");
+          if (!how.visible) item.style.opacity = "0";
+          group.moves.push({ el: item, how: how, delay: first + i * rule[3] });
+        });
+      });
+    });
+    waiting.slice().forEach(function (group) { if (group.moves.length) seen.observe(group.el); });
+    // Paper shows everything.
+    window.addEventListener("beforeprint", function () {
+      waiting.slice().forEach(function (group) { play(group, false); });
+    });
   }
 
   // ---------- Mailchimp signup (JSONP, stays on the page) ----------

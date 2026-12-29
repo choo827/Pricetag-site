@@ -64,9 +64,9 @@ button { cursor: pointer; }
 .stack { display: flex; flex-direction: column; }
 
 /* buttons */
-.btn { display: inline-block; border: none; border-radius: 32px; font-weight: 500; text-align: center; transition: filter .15s ease, transform .15s ease; }
+.btn { display: inline-block; border: none; border-radius: 32px; font-weight: 500; text-align: center; transition: filter 120ms ease, transform 120ms cubic-bezier(0.2, 0, 0, 1); }
 .btn:hover { filter: brightness(1.12); }
-.btn:active { transform: translateY(1px); }
+.btn:active { transform: scale(.96); }
 .btn-primary { background: var(--brand); color: var(--on-brand); padding: 16px 30px; font-size: 16px; }
 .btn-small { padding: 12px 22px; font-size: 14px; }
 .btn-outline { border: 1.5px solid var(--brand-text); color: var(--brand-text); padding: 13px 20px; font-size: 15px; }
@@ -112,15 +112,19 @@ button { cursor: pointer; }
 .product-name { font-size: 15px; font-weight: 500; padding-top: 8px; }
 .price-wrap { position: relative; padding-bottom: 60px; }
 .price { border: none; background: transparent; color: var(--ink); font-size: 26px; font-weight: 500; padding: 2px 6px; margin-left: -6px; border-radius: 4px; }
-.price[aria-pressed="true"] { background: rgba(46, 57, 169, .12); }
+/* The selection sweeps across the price like a drag, then the bubble answers. */
+.price { background: linear-gradient(rgba(46, 57, 169, .12), rgba(46, 57, 169, .12)) no-repeat left / 0 100%; }
+.price[aria-pressed="true"] { background-size: 100% 100%; transition: background-size 300ms cubic-bezier(0.2, 0, 0, 1); }
 .bubble {
   position: absolute; left: 0; top: 46px; background: var(--surface); color: var(--ink);
   padding: 9px 20px; border-radius: 0 32px 32px 20px; box-shadow: var(--shadow-raised);
   white-space: nowrap; font-size: 18px; font-weight: 300;
 }
 .bubble[hidden] { display: none; }
-.bubble.pop { animation: pop .25s ease-out; }
-@keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(.96); } to { opacity: 1; transform: none; } }
+/* Grows out of its square corner, as in the extension. */
+.bubble { transform-origin: top left; }
+.bubble.pop { animation: pop 200ms cubic-bezier(0.2, 0, 0, 1); }
+@keyframes pop { from { opacity: 0; transform: scale(.92); } }
 .try { font-size: 13px; color: var(--muted); }
 .dots { display: flex; gap: 2px; }
 .dots button { width: 28px; height: 28px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; }
@@ -189,6 +193,8 @@ button { cursor: pointer; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ""; flex: 0 0 auto; width: 24px; height: 24px; background: var(--brand-text); -webkit-mask: url("img/plus.svg") center / contain no-repeat; mask: url("img/plus.svg") center / contain no-repeat; transition: transform .2s ease; }
 .faq details[open] summary::after { transform: rotate(45deg); }
+.faq details[open] p { animation: answer 200ms cubic-bezier(0.2, 0, 0, 1); }
+@keyframes answer { from { opacity: 0; transform: translateY(-8px); } }
 .faq p { margin: 0; padding: 0 40px 24px 0; font-size: 16px; line-height: 1.75; color: var(--body); }
 
 /* footer */
