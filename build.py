@@ -28,8 +28,8 @@ IMG = {
 }
 META = {
     'ko': {
-        'title': 'pricetag — 가격을 드래그하면 내 통화로',
-        'desc': '해외 쇼핑몰에서 가격을 선택하면 바로 아래에 내 통화로 환산된 금액이 말풍선으로 뜨는 크롬 확장 프로그램. 161개 통화 지원, 무료.',
+        'title': 'PriceTag — 해외직구 환율 계산기 · 크롬 통화 변환 확장 프로그램',
+        'desc': '해외 쇼핑몰에서 가격을 드래그하면 바로 아래에 원화로 환산한 금액이 표시됩니다. 161개 통화를 지원하는 무료 크롬 확장 프로그램으로, 가입 없이 사용할 수 있습니다.',
         'skip': '본문으로 건너뛰기',
         'dotsLabel': '상품 선택', 'emailLabel': '이메일 주소', 'brandHome': 'pricetag 홈',
         'popupsLabel': 'Pro 화면 미리보기',
@@ -39,8 +39,8 @@ META = {
         'privacyDesc': 'pricetag 크롬 확장 프로그램과 웹사이트가 어떤 정보를 어떻게 처리하는지 안내합니다.',
     },
     'en': {
-        'title': 'pricetag — Drag a price. See it in your currency.',
-        'desc': 'A Chrome extension that converts any price you select into your currency, right below it in a speech bubble. 161 currencies. Free.',
+        'title': 'PriceTag — Currency Converter for Chrome & Online Shopping',
+        'desc': 'Select a price on any shopping site to see it in your currency, right below the price. This free Chrome extension supports 161 currencies. No sign-up required.',
         'skip': 'Skip to content',
         'dotsLabel': 'Choose a product', 'emailLabel': 'Email address', 'brandHome': 'pricetag home',
         'popupsLabel': 'Pro screens preview',
@@ -59,8 +59,12 @@ ROBOTS = '<meta name="robots" content="noindex">\n'
 e = lambda s: html.escape(str(s), quote=True)
 
 
+def store_href(lang, placement):
+    return e(f"{STORE_URL}?utm_source=pricetag_site&utm_medium=referral&utm_campaign={lang}_{placement}")
+
+
 def top(lang, m, c, a, ko_href, en_href, other_href, home_href, title, desc, noindex=False, guess_lang=False,
-        ko_path='', en_path='en/', extra_head=''):
+        ko_path='', en_path='en/', extra_head='', header_placement='header'):
     """<head> and site header shared by every page. guess_lang sends first-time visitors whose browser
     language is not Korean to the English page (used where Mailchimp links to a single URL)."""
     return f'''<!doctype html>
@@ -119,7 +123,7 @@ def top(lang, m, c, a, ko_href, en_href, other_href, home_href, title, desc, noi
       <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z"/></svg>
       <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7.05a1,1,0,0,0,.7.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41l-.71-.71A1,1,0,0,0,4.93,6.34Zm12,.29a1,1,0,0,0,.7-.29l.71-.71a1,1,0,1,0-1.41-1.41L17,5.64a1,1,0,0,0,0,1.41A1,1,0,0,0,17.66,7.34ZM21,11H20a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Zm-9,8a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V20A1,1,0,0,0,12,19ZM18.36,17A1,1,0,0,0,17,18.36l.71.71a1,1,0,0,0,1.41,0,1,1,0,0,0,0-1.41ZM12,6.5A5.5,5.5,0,1,0,17.5,12,5.51,5.51,0,0,0,12,6.5Zm0,9A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"/></svg>
     </button>
-    <a class="btn btn-primary btn-small" href="{STORE_URL}">{e(c["ctaShort"])}</a>
+    <a class="btn btn-primary btn-small" href="{store_href(lang, header_placement)}">{e(c["ctaShort"])}</a>
   </div>
 </header>
 
@@ -198,7 +202,7 @@ def page(lang):
         <h1 class="h1">{e(c["h1a"])}<br>{e(c["h1b"])}</h1>
         <p class="lead">{e(c["sub"])}</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="{STORE_URL}">{e(c["ctaLong"])}</a>
+          <a class="btn btn-primary" href="{store_href(lang, 'hero')}">{e(c["ctaLong"])}</a>
           <span class="cta-note">{e(c["ctaNote"])}</span>
         </div>
       </div>
@@ -281,7 +285,7 @@ def page(lang):
         <div class="plan plan-free">
           <div class="stack" style="gap:6px"><span class="plan-name">{e(c["freeName"])}</span><span class="plan-price num">{e(c["freePrice"])}</span></div>
           <ul>{free_items}</ul>
-          <a class="btn btn-outline" href="{STORE_URL}">{e(c["ctaShort"])}</a>
+          <a class="btn btn-outline" href="{store_href(lang, 'bottom')}">{e(c["ctaShort"])}</a>
         </div>
         <div class="plan plan-pro">
           <div class="stack" style="gap:6px"><span class="plan-name">Pro</span><span class="plan-price">{e(c["proPrice"])}</span></div>
@@ -337,7 +341,7 @@ def privacy(lang):
     body = open(os.path.join(HERE, 'src', 'privacy', lang + '.html'), encoding='utf-8').read().rstrip()
     body = '\n'.join(('    ' + ln) if ln else ln for ln in body.split('\n'))
     return top(lang, m, c, a, ko_href, en_href, other_href, './', m['privacyTitle'], m['privacyDesc'],
-               ko_path='privacy.html', en_path='en/privacy.html') + f'''<main id="main" class="section legal-section">
+               header_placement='privacy_header', ko_path='privacy.html', en_path='en/privacy.html') + f'''<main id="main" class="section legal-section">
   <article class="legal">
 {body}
   </article>
@@ -370,13 +374,13 @@ def subscribed(lang):
     en_href = 'en/subscribed.html' if lang == 'ko' else 'subscribed.html'
     other_href = en_href if lang == 'ko' else ko_href
     return top(lang, m, c, a, ko_href, en_href, other_href, './', c['doneTitle'] + ' — pricetag', c['doneText'],
-               noindex=True, guess_lang=(lang == 'ko'), ko_path='subscribed.html', en_path='en/subscribed.html') + f'''<main id="main" class="section done">
+               noindex=True, guess_lang=(lang == 'ko'), header_placement='subscribed_header', ko_path='subscribed.html', en_path='en/subscribed.html') + f'''<main id="main" class="section done">
   <div class="done-in">
     <img src="{a}img/pricetag-mark.svg" alt="" width="64" height="64">
     <h1 class="h2">{e(c["doneTitle"])}</h1>
     <p class="lead">{e(c["doneText"])}</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="{STORE_URL}">{e(c["ctaShort"])}</a>
+      <a class="btn btn-primary" href="{store_href(lang, 'subscribed_main')}">{e(c["ctaShort"])}</a>
       <a class="btn btn-outline" href="./">{e(c["doneHome"])}</a>
     </div>
     <p class="note">{e(c["doneTip"])}</p>
